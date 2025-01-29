@@ -1,12 +1,16 @@
-// Fetch GitHub projects
+// Fetch GitHub projects with filtering
 async function fetchGitHubProjects() {
-    const response = await fetch('https://api.github.com/users/YOUR_GITHUB_USERNAME/repos');
+    const response = await fetch('https://api.github.com/users/OriAdkins/repos');
     const data = await response.json();
+
+    const selectedRepos = ['MacroMinder', 'IGEMProject', 'Java-HWX'];  // Specify which repos to display
+
+    const filteredRepos = data.filter(repo => selectedRepos.includes(repo.name)); // Filter repos
 
     const projectsList = document.getElementById('projects-list');
     projectsList.innerHTML = ''; // Clear the list before adding new items
 
-    data.forEach(project => {
+    filteredRepos.forEach(project => {
         const projectElement = document.createElement('div');
         projectElement.classList.add('project');
         projectElement.innerHTML = `
@@ -17,6 +21,9 @@ async function fetchGitHubProjects() {
         projectsList.appendChild(projectElement);
     });
 }
+// Call the function to load GitHub projects
+fetchGitHubProjects();
+
 
 // Simple animation with anime.js
 anime({
@@ -26,7 +33,3 @@ anime({
     duration: 1500,
     easing: 'easeOutExpo'
 });
-
-
-// Call the function to load GitHub projects
-fetchGitHubProjects();
