@@ -7,22 +7,23 @@ body {
 html, body {
     height: 100%; /* Ensure the body and html take up the full height of the viewport */
     margin: 0; /* Remove default margin */
+    background-color: #FBFFF1;
 }
 
 header {
-    background-color: #b4b4b4;
+    background-color: #8fa6cb;
     text-align: center;
     padding: 20px;
 }
 
 footer {
     position: static;
-    background-color: #b4b4b4;
+    background-color: #8fa6cb;
     color: rgb(0, 0, 0);
     text-align: center;
     padding: 10px;
     width: 100%;
-    margin-top: auto; /* Pushes the footer to the bottom */
+    margin-top: auto; 
 }
 
 h1 {
@@ -42,7 +43,7 @@ section {
 .project {
     margin: 10px;
     padding: 20px;
-    background-color: #f4f4f4;
+    background-color: #FBFFF1;
     border-radius: 5px;
     width: calc(33% - 20px);
 }
@@ -52,7 +53,7 @@ p {
 }
 
 .about-card {
-    background-color: #f9f9f9;
+    background-color: #FBFFF1;
     border: 1px solid #ddd;
     padding: 20px;
     border-radius: 8px;
