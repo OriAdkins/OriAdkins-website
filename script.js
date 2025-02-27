@@ -3,7 +3,7 @@ async function fetchGitHubProjects() {
     const response = await fetch('https://api.github.com/users/OriAdkins/repos');
     const data = await response.json();
 
-    const selectedRepos = ['MacroMinder', 'IGEMProject', 'Java-HWX'];  // Specify which repos to display
+    const selectedRepos = ['MacroMinder', 'IGEMProject', 'Java-HWX', "CSharp_Canvas_Clone"];  // Specify which repos to display
 
     const filteredRepos = data.filter(repo => selectedRepos.includes(repo.name)); // Filter repos
 
