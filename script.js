@@ -1,35 +1,44 @@
-// Fetch GitHub projects with filtering
-async function fetchGitHubProjects() {
-    const response = await fetch('https://api.github.com/users/OriAdkins/repos');
-    const data = await response.json();
+const GITHUB_USERNAME = "OriAdkins"; 
 
-    const selectedRepos = ['MacroMinder', 'IGEMProject', 'Java-HWX', "CSharp_Canvas_Clone"];  // Specify which repos to display
+async function loadGitHubProjects() {
+  try {
+    const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated`);
+    
+    if (!response.ok) {
+      throw new Error("Failed to fetch GitHub repositories");
+    }
+    
+    const repos = await response.json();
+s
+    // only show non-fork repos:
+    const filteredRepos = repos.filter(repo => !repo.fork);
 
-    const filteredRepos = data.filter(repo => selectedRepos.includes(repo.name)); // Filter repos
+    // Dynamically create HTML for each repo
+    const dynamicProjectsContainer = document.getElementById("dynamic-projects");
+    dynamicProjectsContainer.innerHTML = ""; // Clear before adding
 
-    const projectsList = document.getElementById('projects-list');
-    projectsList.innerHTML = ''; // Clear the list before adding new items
+    filteredRepos.forEach(repo => {
+      // Create a wrapper div with the same styling
+      const projectItem = document.createElement("div");
+      projectItem.classList.add("project-item");
 
-    filteredRepos.forEach(project => {
-        const projectElement = document.createElement('div');
-        projectElement.classList.add('project');
-        projectElement.innerHTML = `
-            <h3>${project.name}</h3>
-            <p>${project.description ? project.description : 'No description available.'}</p>
-            <a href="${project.html_url}" target="_blank">View on GitHub</a>
-        `;
-        projectsList.appendChild(projectElement);
+      // Format a description (fallback if none provided)
+      const description = repo.description ? repo.description : "No description provided.";
+
+      // Populate the HTML
+      projectItem.innerHTML = `
+        <h3>${repo.name}</h3>
+        <p>${description}</p>
+        <p><a href="${repo.html_url}" target="_blank">View on GitHub</a></p>
+      `;
+
+      // Append to the container
+      dynamicProjectsContainer.appendChild(projectItem);
     });
+    
+  } catch (error) {
+    console.error("Error loading GitHub projects:", error);
+  }
 }
-// Call the function to load GitHub projects
-fetchGitHubProjects();
 
-
-// Simple animation with anime.js
-anime({
-    targets: 'h1',
-    translateY: [-100, 0],
-    opacity: [0, 1],
-    duration: 1500,
-    easing: 'easeOutExpo'
-});
+document.addEventListener("DOMContentLoaded", loadGitHubProjects);
