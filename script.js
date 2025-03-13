@@ -9,7 +9,7 @@ async function loadGitHubProjects() {
     }
     
     const repos = await response.json();
-s
+
     // only show non-fork repos:
     const filteredRepos = repos.filter(repo => !repo.fork);
 
