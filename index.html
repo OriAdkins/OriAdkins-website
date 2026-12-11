@@ -18,6 +18,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#work">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#featured">Featured</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -127,6 +128,45 @@
             <li>Database Management</li>
             <li>API Development</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" id="featured">
+      <h2>Featured Project</h2>
+      <div class="project-item featured-project">
+        <h3>HoneyWatch: Honeypot Security Dashboard</h3>
+        <p>
+          HoneyWatch turns honeypot data into a security dashboard. It collects hostile traffic, detects attack
+          patterns mapped to MITRE ATT&amp;CK, and turns what it finds into specific hardening recommendations,
+          such as "63% of attempts target root, so disable root login."
+        </p>
+        <ul class="feature-list">
+          <li><strong>Attack detection:</strong> rules for SSH brute force (T1110.001), credential stuffing (T1110.004) and web scanning (T1595.002)</li>
+          <li><strong>Attack classification:</strong> each event is labelled as an SSH login attempt, WordPress probe, secrets/config exposure, admin panel probe, router/IoT exploit or web shell probe</li>
+          <li><strong>Live analytics:</strong> hourly attack chart with counts, plus top attack types, usernames tried, source countries and source networks</li>
+          <li><strong>Recommendation engine:</strong> turns statistics and alerts into concrete hardening advice</li>
+          <li><strong>Secure ingest pipeline:</strong> an API-key authenticated, strictly validated batch API, fed by a collector that reads a Cowrie SSH honeypot's log and survives restarts, log rotation and network failures</li>
+          <li><strong>Privacy and hardening:</strong> public read-only dashboard with masked IPs, rate limiting, a strict Content Security Policy, HSTS, and a non-root, read-only container behind Caddy auto-HTTPS</li>
+          <li><strong>DevSecOps CI:</strong> GitHub Actions running ruff/bandit security linting, tests with a coverage gate, pip-audit, a Trivy image scan, a container smoke test, CodeQL and Dependabot</li>
+        </ul>
+        <p class="demo-note">
+          The public demo runs on synthetic data, clearly labelled and regenerated every hour. It is hosted on a free tier,
+          so the first visit after a period of inactivity can take 30 to 60 seconds to load.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">SQLAlchemy</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">GitHub Actions</span>
+          <span class="tech-tag">MITRE ATT&amp;CK</span>
+        </div>
+        <div class="project-links">
+          <a href="https://honeywatch-demo.onrender.com/" target="_blank" rel="noopener noreferrer" class="cta-button">View Live Demo →</a>
+          <a href="https://github.com/OriAdkins/honeywatch" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
         </div>
       </div>
     </section>

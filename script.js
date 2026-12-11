@@ -37,7 +37,8 @@ async function loadGitHubProjects() {
     const repos = await response.json();
 
     // Only show non-fork repos and limit to most important ones
-    const filteredRepos = repos.filter(repo => !repo.fork).slice(0, 6);
+    // (HoneyWatch is skipped because it already has its own Featured Project section)
+    const filteredRepos = repos.filter(repo => !repo.fork && repo.name.toLowerCase() !== "honeywatch").slice(0, 6);
 
     // Clear loading state
     dynamicProjectsContainer.innerHTML = "";

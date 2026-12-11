@@ -293,6 +293,58 @@
     color: #ffffff;
   }
 
+  /* Featured Project */
+  .featured-project {
+    border-color: rgba(100, 255, 218, 0.2);
+  }
+
+  .feature-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1rem;
+  }
+
+  .feature-list li {
+    color: #8892b0;
+    margin-bottom: 0.6rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .feature-list li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: #64ffda;
+    font-size: 0.8rem;
+  }
+
+  .feature-list strong {
+    color: #ccd6f6;
+    font-weight: 600;
+  }
+
+  .demo-note {
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .project-item .project-links .cta-button {
+    margin-top: 0;
+  }
+
+  .project-item .project-links .cta-button:hover {
+    color: #64ffda;
+  }
+
   /* Technologies used */
   .tech-stack {
     display: flex;
